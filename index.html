@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPO Shipping - Fast & Reliable Delivery</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8;color:#111}
+header{background:#0a1f44;color:#fff;padding:18px 16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px} header b span{color:#ffcc00}
+nav a{color:#fff;text-decoration:none;margin-left:12px;font-size:14px}
+.hero{background:#0a1f44;color:#fff;padding:35px 16px;text-align:center}
+.hero h1{font-size:32px;margin:0} .hero p{opacity:.9}
+.box{background:#fff;margin:-20px 16px 16px;padding:16px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+button{background:#ffcc00;border:0;padding:13px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#fff;padding:16px;border-radius:12px}
+.card h3{margin:0 0 6px} .card p{font-size:14px;color:#555;margin:0}
+.section{padding:20px 16px}
+footer{background:#0a1f44;color:#fff;text-align:center;padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+<header><b>XPO<span>•</span></b><nav><a href="#track">Track</a><a href="#services">Services</a><a href="#quote">Quote</a></nav></header>
+
+<div class="hero">
+<h1>Ship Smarter, Faster.</h1>
+<p>Local & International Delivery • Same-Day • Express • Freight</p>
+</div>
+
+<div class="box" id="track">
+<h2>Track Your Parcel</h2>
+<input id="trackId" placeholder="Enter Tracking ID e.g. XPO12345">
+<button onclick="track()">Track Now</button>
+<p id="result" style="font-weight:bold"></p>
+</div>
+
+<div class="section" id="services">
+<h2>Our Services</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>🚚 Same-Day</h3><p>Delivery within Harare in hours.</p></div>
+<div class="card"><h3>✈️ Express</h3><p>International in 2-5 days.</p></div>
+<div class="card"><h3>📦 E-Commerce</h3><p>For shops & small businesses.</p></div>
+<div class="card"><h3>🏭 Freight</h3><p>Bulk & heavy cargo.</p></div>
+</div>
+
+<div class="section" id="quote">
+<div class="box">
+<h2>Get a Quote</h2>
+<input placeholder="From City">
+<input placeholder="To City">
+<select><option>Parcel</option><option>Documents</option><option>Freight</option></select>
+<input placeholder="Weight (kg)" type="number">
+<input placeholder="Your WhatsApp Number">
+<button onclick="alert('Quote request sent! We will contact you on WhatsApp.')">Get Quote on WhatsApp</button>
+</div>
+</div>
+
+<footer>© 2026 XPO Shipping • Harare, Zimbabwe<br>WhatsApp: +263 77 000 0000 • hello@xpo.co.zw</footer>
+
+<script>
+function track(){
+let v=document.getElementById('trackId').value;
+if(!v){document.getElementById('result').innerText='Please enter Tracking ID';return}
+document.getElementById('result').innerText='📦 '+v+' - In Transit • Arriving in 2 days • Harare Hub';
+}
+</script>
+</body>
+</html>
