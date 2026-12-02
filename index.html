@@ -11,7 +11,8 @@ button{padding:11px 16px;margin:5px;font-size:14px;border:none;border-radius:10p
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .hidden{display:none}.success{background:#e6ffe6;padding:12px;border-radius:10px}
 .product{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
-.cat{padding:8px 12px;background:#eee;color:black;border-radius:20px}
+.cat{padding:9px 13px;background:#eee;color:black;border-radius:20px}
+.cat.active{background:#ff7a00;color:white}
 </style>
 </head>
 <body>
@@ -20,17 +21,18 @@ input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc
 <input id="search" placeholder="Search products..." oninput="applyFilter()">
 
 <div class="card">
-<h3>9 Categories</h3>
-<button class="cat" onclick="setCat('All')">All</button>
-<button class="cat" onclick="setCat('Electronics')">Electronics</button>
-<button class="cat" onclick="setCat('Fashion')">Fashion</button>
-<button class="cat" onclick="setCat('Home & Living')">Home & Living</button>
-<button class="cat" onclick="setCat('Beauty')">Beauty</button>
-<button class="cat" onclick="setCat('Phones & Accessories')">Phones</button>
-<button class="cat" onclick="setCat('Computers')">Computers</button>
-<button class="cat" onclick="setCat('Groceries & Food')">Groceries</button>
-<button class="cat" onclick="setCat('Sports & Fitness')">Sports</button>
-<button class="cat" onclick="setCat('Baby & Toys')">Baby & Toys</button>
+<h3>Categories</h3>
+<p id="catStatus">Showing: All Categories</p>
+<button class="cat active" onclick="setCat('All',this)">All</button>
+<button class="cat" onclick="setCat('Electronics',this)">Electronics</button>
+<button class="cat" onclick="setCat('Fashion',this)">Fashion</button>
+<button class="cat" onclick="setCat('Home & Living',this)">Home & Living</button>
+<button class="cat" onclick="setCat('Beauty',this)">Beauty</button>
+<button class="cat" onclick="setCat('Phones & Accessories',this)">Phones</button>
+<button class="cat" onclick="setCat('Computers',this)">Computers</button>
+<button class="cat" onclick="setCat('Groceries & Food',this)">Groceries</button>
+<button class="cat" onclick="setCat('Sports & Fitness',this)">Sports</button>
+<button class="cat" onclick="setCat('Baby & Toys',this)">Baby & Toys</button>
 </div>
 
 <div class="card">
@@ -85,9 +87,16 @@ let products=[
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
 let list=products.filter(x=>(currentCat=='All'||x.c==currentCat)&&x.n.toLowerCase().includes(q));
+document.getElementById('catStatus').innerText="Showing: "+currentCat+" - "+list.length+" products found";
 document.getElementById('list').innerHTML=list.length?list.map(x=>`<div class="product"><b>${x.n}</b> | ${x.c}<br>${x.p} Pi<br><button onclick="buy('${x.n}',${x.p})">Buy With Pi</button><button onclick="addCart('${x.n}')">Add To Cart</button><br><button class="green" onclick="chatSeller('${x.wa}','${x.n}')">Chat Seller on WhatsApp</button></div>`).join(''):"<p>No products in this category yet. Be the first to sell here!</p>";
 }
-function setCat(c){currentCat=c;render();}
+function setCat(c,btn){
+currentCat=c;
+document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+show('buy');
+render();
+}
 function applyFilter(){render();}
 render();
 function show(id){['buy','sell','track','dash'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
@@ -102,9 +111,9 @@ function addCart(n){document.getElementById('buyResult').innerHTML="<div class='
 function sell(){
 let n=document.getElementById('pname').value;let p=document.getElementById('pprice').value;let c=document.getElementById('pcat').value;let wa=document.getElementById('sellerWa').value;
 if(!n||!p||!wa){document.getElementById('sellResult').innerText="Please enter name, Pi price and your WhatsApp.";return;}
-products.push({n:n,p:Number(p),c:c,wa:wa});render();
+products.push({n:n,p:Number(p),c:c,wa:wa});
 document.getElementById('sellResult').innerHTML="<div class='success'><b>Listed By System</b><br>"+n+" - "+p+" Pi - "+c+"<br>Buyers will WhatsApp you on "+wa+".</div>";
-show('buy');
+setCat(c,null); show('buy');
 }
 function track(){
 let n=document.getElementById('orderNo').value.trim();let d=localStorage.getItem(n);
