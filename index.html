@@ -17,30 +17,41 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc
 html{scroll-behavior:smooth}
 .escrow-box{background:#f3e8ff;border:2px solid #6a1b9a;padding:15px;border-radius:12px;margin:10px 0}
 .step{background:#eef1f3;padding:10px;border-radius:10px;margin:8px 0}
+/* ESCROW BUTTON THAT OPENS INSTRUCTIONS */
+details.escrow-details{border:3px solid #6a1b9a;border-radius:15px;background:white;color:black;padding:0;margin:15px auto;max-width:540px;text-align:left;overflow:hidden}
+details.escrow-details summary{list-style:none;cursor:pointer;background:#6a1b9a;color:white;padding:18px;font-size:18px;font-weight:bold;text-align:center}
+details.escrow-details summary::-webkit-details-marker{display:none}
+details.escrow-details[open] summary{background:#4a1270}
+.escrow-content{padding:18px}
 </style>
 </head>
 <body>
 <h1>Xpo</h1>
 <p>Tap a button - it scrolls you to that section. No dead buttons.</p>
 
-<!-- ESCROW ON HOME PAGE -->
-<div class="card" id="escrow-home" style="border:3px solid #6a1b9a">
-<h2>🔒 ESCROW - Safe Pi Payment - On Home Page</h2>
+<!-- ESCROW BUTTON ON HOME PAGE - INSTRUCTIONS HIDDEN UNTIL PRESSED -->
+<details class="escrow-details" id="escrow-home">
+<summary>🔒 ESCROW - Tap To See How It Works ▼</summary>
+<div class="escrow-content">
+<h2>🔒 ESCROW - Safe Pi Payment</h2>
 <p><b>Buyer is safe. Seller is safe. Escrow holds the Pi.</b></p>
 <div class="escrow-box">
-<p><b>How Escrow Works:</b></p>
-<div class="step"><b>1. Buyer Pays Pi to Escrow</b><br>Pi goes to Xpo Escrow, NOT directly to seller.</div>
-<div class="step"><b>2. Escrow Holds Pi</b><br>Escrow locks Pi. Seller sees: "Pi Secured".</div>
-<div class="step"><b>3. Seller Delivers</b><br>Seller delivers your product.</div>
-<div class="step"><b>4. Buyer Confirms</b><br>You tap "I Received It".</div>
+<p><b>How Escrow Works - Instructions:</b></p>
+<div class="step"><b>1. Buyer Pays Pi to Escrow</b><br>Pi goes to Xpo Escrow, NOT directly to seller. Never send Pi directly to seller.</div>
+<div class="step"><b>2. Escrow Holds Pi</b><br>Escrow locks Pi. Seller sees: "Pi Secured - Please Deliver".</div>
+<div class="step"><b>3. Seller Delivers</b><br>Seller delivers your product. Check it well before you confirm.</div>
+<div class="step"><b>4. Buyer Confirms</b><br>If you received it and it is good, tap "I Received It".</div>
 <div class="step"><b>5. Escrow Releases Pi to Seller</b><br>Escrow sends Pi to seller. Deal done.</div>
-<p>❌ No delivery? Tap Dispute - Escrow keeps Pi safe.</p>
+<p>❌ <b>No delivery? Wrong / Damaged?</b> Tap Dispute - Escrow keeps Pi safe. Pi will NOT go to seller while dispute is open.</p>
+<p>⚠️ <b>Rules:</b><br>• Do NOT pay outside Escrow<br>• Do NOT tap Confirm if you have NOT received<br>• Always check product before confirming</p>
 </div>
 <a class="btn purple" href="#escrow-pay">Pay To Escrow</a>
 <a class="btn green" href="#escrow-confirm">Confirm Delivery - Release Pi</a>
 <a class="btn red" href="#escrow-dispute">Open Dispute</a>
 <a class="btn blue" href="#escrow-track">Track Escrow</a>
+<p style="text-align:center;color:#666;font-size:13px">Tap the purple ESCROW bar again to close instructions.</p>
 </div>
+</details>
 
 <div class="card">
 <h3>Categories - Tap One</h3>
@@ -153,7 +164,6 @@ html{scroll-behavior:smooth}
 <a class="btn" href="#all">Back To Top</a>
 </div>
 
-<!-- ESCROW FLOW PAGES -->
 <div class="card" id="escrow-pay">
 <h2>🔒 Step 1 - Pay Pi To Escrow</h2>
 <div class="escrow-box">
@@ -182,28 +192,4 @@ html{scroll-behavior:smooth}
 <h2>✅ Confirm Delivery - Release Pi</h2>
 <p>Only tap if you REALLY received your product in good condition. Escrow will release Pi to seller. Cannot be undone.</p>
 <a class="btn green" href="#escrow-released">YES, I Received It - Release Pi To Seller</a>
-<a class="btn blue" href="#escrow-track">Back To Tracker</a>
-</div>
-
-<div class="card" id="escrow-released">
-<h2>🎉 Escrow Released!</h2>
-<p>Pi released to Seller. Deal complete. Thank you for using Xpo Escrow.</p>
-<a class="btn" href="#all">Back To Top</a>
-</div>
-
-<div class="card" id="escrow-dispute">
-<h2>⚠️ Escrow Dispute</h2>
-<p>Pi is SAFE in Escrow. It will NOT go to seller while dispute is open.</p>
-<select><option>Reason</option><option>Not Delivered</option><option>Wrong Product</option><option>Damaged Product</option><option>Seller Not Responding</option></select>
-<textarea placeholder="Explain what happened..."></textarea>
-<a class="btn red" href="#dispute-opened">Open Dispute - Hold Pi In Escrow</a>
-</div>
-
-<div class="card" id="dispute-opened">
-<h2>🔒 Dispute Opened - Pi Held</h2>
-<p>Your Pi is held safely in Escrow. Xpo Support will review: Refund to Buyer OR Release to Seller.</p>
-<a class="btn" href="#all">Back To Top</a>
-</div>
-
-</body>
-</html>
+<a class="btn blue" href="#escrow-track">Back To Tracker</
