@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
-button{padding:14px 18px;margin:6px;font-size:16px;border:none;border-radius:10px;background:#ff7a00;color:white}
+button{padding:12px 16px;margin:5px;font-size:14px;border:none;border-radius:10px;background:#ff7a00;color:white}
 .green{background:#25D366}
-.card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:520px;text-align:left}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:540px;text-align:left}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .hidden{display:none}
 .box{background:#e6ffe6;padding:12px;border-radius:10px}
+.product{border:1px solid #eee;padding:12px;border-radius:12px;margin:12px 0;text-align:center}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.product h3{margin:8px 0 2px 0}
 </style>
 </head>
 <body>
-<h1>Xpo - Version 2.0 NEW CODE LOADED</h1>
-<p>If you see Version 2.0, the new code is live. If not, it is still old cache.</p>
+<h1>Xpo - Version 3.0 WITH PHOTOS</h1>
 <input id="search" placeholder="Search...">
-
 <div class="card">
 <h3>Categories</h3>
 <p id="status">Showing: All</p>
@@ -32,16 +33,13 @@ input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-r
 <button onclick="setCat('Sports')">Sports</button>
 <button onclick="setCat('Baby')">Baby and Toys</button>
 </div>
-
 <div class="card">
 <button onclick="showPage('buy')">Buy</button>
 <button onclick="showPage('sell')">Sell</button>
 <button onclick="showPage('track')">Track</button>
 <button onclick="showPage('dash')">Dashboard</button>
 </div>
-
 <div class="card" id="buy"><h2>Products</h2><div id="list"></div><div id="result"></div></div>
-
 <div class="card hidden" id="sell">
 <h2>Sell</h2>
 <input id="pname" placeholder="Product Name">
@@ -50,103 +48,44 @@ input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-r
 <button onclick="doSell()">List Product</button>
 <div id="sellResult"></div>
 </div>
-
 <div class="card hidden" id="track">
 <h2>Track</h2>
 <input id="orderNo" placeholder="Order ID e.g XPO1234">
 <button onclick="doTrack()">Track Now</button>
 <p id="trackResult"></p>
 </div>
-
 <div class="card hidden" id="dash">
 <h2>Dashboard</h2>
 <p id="dashResult">No orders yet.</p>
 <button onclick="showPage('buy')">Go To Buy</button>
 </div>
-
 <script>
-var currentCat = "All";
-var products = [];
-products.push({n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567"});
-products.push({n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678"});
-products.push({n:"Bluetooth Speaker",p:15,c:"Electronics",wa:"263771234567"});
-products.push({n:"Sneakers",p:18,c:"Fashion",wa:"263773456789"});
-products.push({n:"Jacket",p:22,c:"Fashion",wa:"263773456789"});
-products.push({n:"Handbag",p:14,c:"Fashion",wa:"263773456789"});
-products.push({n:"LED Lamp",p:10,c:"Home",wa:"263776789012"});
-products.push({n:"Bed Sheet",p:16,c:"Home",wa:"263776789012"});
-products.push({n:"Wall Clock",p:7,c:"Home",wa:"263776789012"});
-products.push({n:"Face Cream",p:8,c:"Beauty",wa:"263775678901"});
-products.push({n:"Lipstick",p:9,c:"Beauty",wa:"263775678901"});
-products.push({n:"Perfume",p:20,c:"Beauty",wa:"263775678901"});
-products.push({n:"Phone Case",p:5,c:"Phones",wa:"263774567890"});
-products.push({n:"Charger",p:6,c:"Phones",wa:"263774567890"});
-products.push({n:"Earphone",p:4,c:"Phones",wa:"263774567890"});
-products.push({n:"Laptop",p:120,c:"Computers",wa:"263777890123"});
-products.push({n:"Mouse",p:8,c:"Computers",wa:"263777890123"});
-products.push({n:"Keyboard",p:10,c:"Computers",wa:"263777890123"});
-products.push({n:"Rice 10kg",p:7,c:"Groceries",wa:"263778901234"});
-products.push({n:"Cooking Oil",p:9,c:"Groceries",wa:"263778901234"});
-products.push({n:"Sugar",p:6,c:"Groceries",wa:"263778901234"});
-products.push({n:"Football",p:9,c:"Sports",wa:"263779012345"});
-products.push({n:"Dumbbells",p:19,c:"Sports",wa:"263779012345"});
-products.push({n:"Running Shoes",p:21,c:"Sports",wa:"263779012345"});
-products.push({n:"Baby Toy",p:11,c:"Baby",wa:"263780123456"});
-products.push({n:"Baby Bottle",p:5,c:"Baby",wa:"263780123456"});
-products.push({n:"Kids Puzzle",p:6,c:"Baby",wa:"263780123456"});
-
-function showPage(id){
-document.getElementById("buy").classList.add("hidden");
-document.getElementById("sell").classList.add("hidden");
-document.getElementById("track").classList.add("hidden");
-document.getElementById("dash").classList.add("hidden");
-document.getElementById(id).classList.remove("hidden");
-}
-function setCat(c){
-currentCat = c;
-showPage("buy");
-render();
-}
-function render(){
-var q = document.getElementById("search").value.toLowerCase();
-var out = "";
-var count = 0;
-for(var i=0;i<products.length;i++){
-var x = products[i];
-if(currentCat !== "All" && x.c !== currentCat) continue;
-if(x.n.toLowerCase().indexOf(q) === -1) continue;
-count++;
-out += "<div style='border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0'><b>" + x.n + "</b> | " + x.c + "<br>" + x.p + " Pi<br><button onclick=\"doBuy('" + x.n + "'," + x.p + ")\">Buy With Pi</button><button onclick=\"doCart('" + x.n + "')\">Add To Cart</button><br><button class='green' onclick=\"doWa('" + x.wa + "','" + x.n + "')\">Chat Seller on WhatsApp</button></div>";
-}
-document.getElementById("status").innerText = "Showing: " + currentCat + " - " + count + " products found";
-document.getElementById("list").innerHTML = out;
-}
-function doBuy(name,price){
-var order = "XPO" + Math.floor(1000 + Math.random()*9000);
-document.getElementById("result").innerHTML = "<div class='box'><b>Payment Successful - " + price + " Pi</b><br>" + name + "<br>Order: <b>" + order + "</b></div>";
-document.getElementById("dashResult").innerText = "Last Order: " + name + " - " + price + " Pi - " + order;
-}
-function doCart(name){
-document.getElementById("result").innerHTML = "<div class='box'>" + name + " added to cart.</div>";
-}
-function doWa(wa,name){
-window.open("https://wa.me/" + wa + "?text=Hi, I want to buy " + name + " on Xpo","_blank");
-}
-function doSell(){
-var n = document.getElementById("pname").value;
-var p = document.getElementById("pprice").value;
-var wa = document.getElementById("sellerWa").value;
-if(!n || !p || !wa){ document.getElementById("sellResult").innerText = "Enter name, Pi price and WhatsApp"; return; }
-products.push({n:n,p:Number(p),c:currentCat,wa:wa});
-document.getElementById("sellResult").innerHTML = "<div class='box'><b>Listed!</b> " + n + " - " + p + " Pi</div>";
-showPage("buy"); render();
-}
-function doTrack(){
-var n = document.getElementById("orderNo").value;
-document.getElementById("trackResult").innerText = "Order " + n + " : Paid with Pi - Shipped - Arriving in 2 days.";
-}
-document.getElementById("search").oninput = function(){ render(); };
-render();
-</script>
-</body>
-</html>
+var currentCat="All";
+var IMG="https://images.unsplash.com/";
+var products=[
+{n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567",img:IMG+"photo-1590658268037-6bf12165a8df?w=500"},
+{n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678",img:IMG+"photo-1579586337278-3befd40fd17a?w=500"},
+{n:"Bluetooth Speaker",p:15,c:"Electronics",wa:"263771234567",img:IMG+"photo-1608043152269-423dbba4e7e1?w=500"},
+{n:"Sneakers",p:18,c:"Fashion",wa:"263773456789",img:IMG+"photo-1542291026-7eec264c27ff?w=500"},
+{n:"Jacket",p:22,c:"Fashion",wa:"263773456789",img:IMG+"photo-1551028719-00167b16eac5?w=500"},
+{n:"Handbag",p:14,c:"Fashion",wa:"263773456789",img:IMG+"photo-1584917865442-de89df76afd3?w=500"},
+{n:"LED Lamp",p:10,c:"Home",wa:"263776789012",img:IMG+"photo-1507473885765-e6ed057f782c?w=500"},
+{n:"Bed Sheet",p:16,c:"Home",wa:"263776789012",img:IMG+"photo-1522771739844-6a9f6d5f14af?w=500"},
+{n:"Wall Clock",p:7,c:"Home",wa:"263776789012",img:IMG+"photo-1563861826100-9cb868fdbe1c?w=500"},
+{n:"Face Cream",p:8,c:"Beauty",wa:"263775678901",img:IMG+"photo-1620916566398-39f1143ab7be?w=500"},
+{n:"Lipstick",p:9,c:"Beauty",wa:"263775678901",img:IMG+"photo-1586495777744-4413f21062fa?w=500"},
+{n:"Perfume",p:20,c:"Beauty",wa:"263775678901",img:IMG+"photo-1541643600914-78b084683601?w=500"},
+{n:"Phone Case",p:5,c:"Phones",wa:"263774567890",img:IMG+"photo-1601593346740-925612772716?w=500"},
+{n:"Charger",p:6,c:"Phones",wa:"263774567890",img:IMG+"photo-1583863788434-e58a36330cf0?w=500"},
+{n:"Earphone",p:4,c:"Phones",wa:"263774567890",img:IMG+"photo-1505740420928-5e560c06d30e?w=500"},
+{n:"Laptop",p:120,c:"Computers",wa:"263777890123",img:IMG+"photo-1496181133206-80ce9b88a853?w=500"},
+{n:"Mouse",p:8,c:"Computers",wa:"263777890123",img:IMG+"photo-1527864550417-7fd91fc51a46?w=500"},
+{n:"Keyboard",p:10,c:"Computers",wa:"263777890123",img:IMG+"photo-1587829741301-dc798b83add3?w=500"},
+{n:"Rice 10kg",p:7,c:"Groceries",wa:"263778901234",img:IMG+"photo-1586201375761-83865001e31c?w=500"},
+{n:"Cooking Oil",p:9,c:"Groceries",wa:"263778901234",img:IMG+"photo-1474979266404-7eaacbcd87c5?w=500"},
+{n:"Sugar",p:6,c:"Groceries",wa:"263778901234",img:IMG+"photo-1581441363689-1f3c3c414635?w=500"},
+{n:"Football",p:9,c:"Sports",wa:"263779012345",img:IMG+"photo-1579952363873-27f3bade9f55?w=500"},
+{n:"Dumbbells",p:19,c:"Sports",wa:"263779012345",img:IMG+"photo-1638536532686-d610adfc8e5c?w=500"},
+{n:"Running Shoes",p:21,c:"Sports",wa:"263779012345",img:IMG+"photo-1542291026-7eec264c27ff?w=500"},
+{n:"Baby Toy",p:11,c:"Baby",wa:"263780123456",img:IMG+"photo-1558060370-d644479cb6f7?w=500"},
+{n:"Baby Bottle",p:5,c:"Baby",wa:"263780123456",img:IMG+"photo-1519689680058-324
