@@ -5,87 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
-button{padding:12px 16px;margin:5px;font-size:14px;border:none;border-radius:10px;background:#ff7a00;color:white}
-.green{background:#25D366}
+a.btn{display:inline-block;padding:13px 16px;margin:5px;font-size:14px;border-radius:10px;background:#ff7a00;color:white;text-decoration:none}
+a.green{background:#25D366}
 .card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:540px;text-align:left}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-.hidden{display:none}
-.box{background:#e6ffe6;padding:12px;border-radius:10px}
 .product{border:1px solid #eee;padding:12px;border-radius:12px;margin:12px 0;text-align:center}
 .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.product h3{margin:8px 0 2px 0}
+.section{display:none}
+.section:target{display:block}
+#all{display:block}
+.section:target ~ #all{display:none}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 </style>
 </head>
 <body>
-<h1>Xpo - Version 3.0 WITH PHOTOS</h1>
-<input id="search" placeholder="Search...">
+<h1>Xpo - Version 4.0 NO-JS BUTTONS</h1>
+<p>If you see this, new code loaded. Category buttons are links now - they cannot die.</p>
+
 <div class="card">
-<h3>Categories</h3>
-<p id="status">Showing: All</p>
-<button onclick="setCat('All')">All</button>
-<button onclick="setCat('Electronics')">Electronics</button>
-<button onclick="setCat('Fashion')">Fashion</button>
-<button onclick="setCat('Home')">Home</button>
-<button onclick="setCat('Beauty')">Beauty</button>
-<button onclick="setCat('Phones')">Phones</button>
-<button onclick="setCat('Computers')">Computers</button>
-<button onclick="setCat('Groceries')">Groceries</button>
-<button onclick="setCat('Sports')">Sports</button>
-<button onclick="setCat('Baby')">Baby and Toys</button>
+<h3>Categories - Tap One</h3>
+<a class="btn" href="#all">All</a>
+<a class="btn" href="#electronics">Electronics</a>
+<a class="btn" href="#fashion">Fashion</a>
+<a class="btn" href="#home">Home</a>
+<a class="btn" href="#beauty">Beauty</a>
+<a class="btn" href="#phones">Phones</a>
+<a class="btn" href="#computers">Computers</a>
+<a class="btn" href="#groceries">Groceries</a>
+<a class="btn" href="#sports">Sports</a>
+<a class="btn" href="#baby">Baby & Toys</a>
 </div>
+
 <div class="card">
-<button onclick="showPage('buy')">Buy</button>
-<button onclick="showPage('sell')">Sell</button>
-<button onclick="showPage('track')">Track</button>
-<button onclick="showPage('dash')">Dashboard</button>
+<a class="btn" href="#buy">Buy</a>
+<a class="btn" href="#sell">Sell</a>
+<a class="btn" href="#track">Track</a>
 </div>
-<div class="card" id="buy"><h2>Products</h2><div id="list"></div><div id="result"></div></div>
-<div class="card hidden" id="sell">
-<h2>Sell</h2>
-<input id="pname" placeholder="Product Name">
-<input id="pprice" placeholder="Price in Pi">
-<input id="sellerWa" placeholder="Your WhatsApp e.g 263771234567">
-<button onclick="doSell()">List Product</button>
-<div id="sellResult"></div>
+
+<!-- ELECTRONICS -->
+<div class="card section" id="electronics">
+<h2>Electronics - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"><h3>Wireless Earbuds</h3><p>12 Pi</p><a class="btn" href="https://wa.me/263771234567?text=Hi, I want to buy Wireless Earbuds on Xpo">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263771234567?text=Hi, I want to buy Wireless Earbuds">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Smart Watch</h3><p>25 Pi</p><a class="btn" href="https://wa.me/263772345678?text=Hi, I want to buy Smart Watch">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263772345678?text=Hi, I want to buy Smart Watch">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"><h3>Bluetooth Speaker</h3><p>15 Pi</p><a class="btn" href="https://wa.me/263771234567?text=Hi, I want to buy Speaker">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263771234567?text=Hi, I want to buy Speaker">Chat Seller on WhatsApp</a></div>
 </div>
-<div class="card hidden" id="track">
-<h2>Track</h2>
-<input id="orderNo" placeholder="Order ID e.g XPO1234">
-<button onclick="doTrack()">Track Now</button>
-<p id="trackResult"></p>
+
+<!-- FASHION -->
+<div class="card section" id="fashion">
+<h2>Fashion - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Sneakers</h3><p>18 Pi</p><a class="btn" href="https://wa.me/263773456789?text=Hi, I want to buy Sneakers">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263773456789?text=Hi, I want to buy Sneakers">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"><h3>Jacket</h3><p>22 Pi</p><a class="btn" href="https://wa.me/263773456789?text=Hi, I want to buy Jacket">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263773456789?text=Hi, I want to buy Jacket">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"><h3>Handbag</h3><p>14 Pi</p><a class="btn" href="https://wa.me/263773456789?text=Hi, I want to buy Handbag">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263773456789?text=Hi, I want to buy Handbag">Chat Seller on WhatsApp</a></div>
 </div>
-<div class="card hidden" id="dash">
-<h2>Dashboard</h2>
-<p id="dashResult">No orders yet.</p>
-<button onclick="showPage('buy')">Go To Buy</button>
+
+<!-- HOME -->
+<div class="card section" id="home">
+<h2>Home - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"><h3>LED Lamp</h3><p>10 Pi</p><a class="btn" href="https://wa.me/263776789012?text=Hi, I want to buy LED Lamp">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263776789012?text=Hi, I want to buy LED Lamp">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500"><h3>Bed Sheet</h3><p>16 Pi</p><a class="btn" href="https://wa.me/263776789012?text=Hi, I want to buy Bed Sheet">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263776789012?text=Hi, I want to buy Bed Sheet">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500"><h3>Wall Clock</h3><p>7 Pi</p><a class="btn" href="https://wa.me/263776789012?text=Hi, I want to buy Wall Clock">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263776789012?text=Hi, I want to buy Wall Clock">Chat Seller on WhatsApp</a></div>
 </div>
-<script>
-var currentCat="All";
-var IMG="https://images.unsplash.com/";
-var products=[
-{n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567",img:IMG+"photo-1590658268037-6bf12165a8df?w=500"},
-{n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678",img:IMG+"photo-1579586337278-3befd40fd17a?w=500"},
-{n:"Bluetooth Speaker",p:15,c:"Electronics",wa:"263771234567",img:IMG+"photo-1608043152269-423dbba4e7e1?w=500"},
-{n:"Sneakers",p:18,c:"Fashion",wa:"263773456789",img:IMG+"photo-1542291026-7eec264c27ff?w=500"},
-{n:"Jacket",p:22,c:"Fashion",wa:"263773456789",img:IMG+"photo-1551028719-00167b16eac5?w=500"},
-{n:"Handbag",p:14,c:"Fashion",wa:"263773456789",img:IMG+"photo-1584917865442-de89df76afd3?w=500"},
-{n:"LED Lamp",p:10,c:"Home",wa:"263776789012",img:IMG+"photo-1507473885765-e6ed057f782c?w=500"},
-{n:"Bed Sheet",p:16,c:"Home",wa:"263776789012",img:IMG+"photo-1522771739844-6a9f6d5f14af?w=500"},
-{n:"Wall Clock",p:7,c:"Home",wa:"263776789012",img:IMG+"photo-1563861826100-9cb868fdbe1c?w=500"},
-{n:"Face Cream",p:8,c:"Beauty",wa:"263775678901",img:IMG+"photo-1620916566398-39f1143ab7be?w=500"},
-{n:"Lipstick",p:9,c:"Beauty",wa:"263775678901",img:IMG+"photo-1586495777744-4413f21062fa?w=500"},
-{n:"Perfume",p:20,c:"Beauty",wa:"263775678901",img:IMG+"photo-1541643600914-78b084683601?w=500"},
-{n:"Phone Case",p:5,c:"Phones",wa:"263774567890",img:IMG+"photo-1601593346740-925612772716?w=500"},
-{n:"Charger",p:6,c:"Phones",wa:"263774567890",img:IMG+"photo-1583863788434-e58a36330cf0?w=500"},
-{n:"Earphone",p:4,c:"Phones",wa:"263774567890",img:IMG+"photo-1505740420928-5e560c06d30e?w=500"},
-{n:"Laptop",p:120,c:"Computers",wa:"263777890123",img:IMG+"photo-1496181133206-80ce9b88a853?w=500"},
-{n:"Mouse",p:8,c:"Computers",wa:"263777890123",img:IMG+"photo-1527864550417-7fd91fc51a46?w=500"},
-{n:"Keyboard",p:10,c:"Computers",wa:"263777890123",img:IMG+"photo-1587829741301-dc798b83add3?w=500"},
-{n:"Rice 10kg",p:7,c:"Groceries",wa:"263778901234",img:IMG+"photo-1586201375761-83865001e31c?w=500"},
-{n:"Cooking Oil",p:9,c:"Groceries",wa:"263778901234",img:IMG+"photo-1474979266404-7eaacbcd87c5?w=500"},
-{n:"Sugar",p:6,c:"Groceries",wa:"263778901234",img:IMG+"photo-1581441363689-1f3c3c414635?w=500"},
-{n:"Football",p:9,c:"Sports",wa:"263779012345",img:IMG+"photo-1579952363873-27f3bade9f55?w=500"},
-{n:"Dumbbells",p:19,c:"Sports",wa:"263779012345",img:IMG+"photo-1638536532686-d610adfc8e5c?w=500"},
-{n:"Running Shoes",p:21,c:"Sports",wa:"263779012345",img:IMG+"photo-1542291026-7eec264c27ff?w=500"},
-{n:"Baby Toy",p:11,c:"Baby",wa:"263780123456",img:IMG+"photo-1558060370-d644479cb6f7?w=500"},
-{n:"Baby Bottle",p:5,c:"Baby",wa:"263780123456",img:IMG+"photo-1519689680058-324
+
+<!-- BEAUTY -->
+<div class="card section" id="beauty">
+<h2>Beauty - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500"><h3>Face Cream</h3><p>8 Pi</p><a class="btn" href="https://wa.me/263775678901?text=Hi, I want to buy Face Cream">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263775678901?text=Hi, I want to buy Face Cream">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"><h3>Lipstick</h3><p>9 Pi</p><a class="btn" href="https://wa.me/263775678901?text=Hi, I want to buy Lipstick">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263775678901?text=Hi, I want to buy Lipstick">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"><h3>Perfume</h3><p>20 Pi</p><a class="btn" href="https://wa.me/263775678901?text=Hi, I want to buy Perfume">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263775678901?text=Hi, I want to buy Perfume">Chat Seller on WhatsApp</a></div>
+</div>
+
+<!-- PHONES -->
+<div class="card section" id="phones">
+<h2>Phones - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=500"><h3>Phone Case</h3><p>5 Pi</p><a class="btn" href="https://wa.me/263774567890?text=Hi, I want to buy Phone Case">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263774567890?text=Hi, I want to buy Phone Case">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"><h3>Charger</h3><p>6 Pi</p><a class="btn" href="https://wa.me/263774567890?text=Hi, I want to buy Charger">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263774567890?text=Hi, I want to buy Charger">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><h3>Earphone</h3><p>4 Pi</p><a class="btn" href="https://wa.me/263774567890?text=Hi, I want to buy Earphone">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263774567890?text=Hi, I want to buy Earphone">Chat Seller on WhatsApp</a></div>
+</div>
+
+<!-- COMPUTERS -->
+<div class="card section" id="computers">
+<h2>Computers - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"><h3>Laptop</h3><p>120 Pi</p><a class="btn" href="https://wa.me/263777890123?text=Hi, I want to buy Laptop">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263777890123?text=Hi, I want to buy Laptop">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500"><h3>Mouse</h3><p>8 Pi</p><a class="btn" href="https://wa.me/263777890123?text=Hi, I want to buy Mouse">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263777890123?text=Hi, I want to buy Mouse">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"><h3>Keyboard</h3><p>10 Pi</p><a class="btn" href="https://wa.me/263777890123?text=Hi, I want to buy Keyboard">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263777890123?text=Hi, I want to buy Keyboard">Chat Seller on WhatsApp</a></div>
+</div>
+
+<!-- GROCERIES -->
+<div class="card section" id="groceries">
+<h2>Groceries - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"><h3>Rice 10kg</h3><p>7 Pi</p><a class="btn" href="https://wa.me/263778901234?text=Hi, I want to buy Rice">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263778901234?text=Hi, I want to buy Rice">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"><h3>Cooking Oil</h3><p>9 Pi</p><a class="btn" href="https://wa.me/263778901234?text=Hi, I want to buy Cooking Oil">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263778901234?text=Hi, I want to buy Cooking Oil">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500"><h3>Sugar</h3><p>6 Pi</p><a class="btn" href="https://wa.me/263778901234?text=Hi, I want to buy Sugar">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263778901234?text=Hi, I want to buy Sugar">Chat Seller on WhatsApp</a></div>
+</div>
+
+<!-- SPORTS -->
+<div class="card section" id="sports">
+<h2>Sports - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"><h3>Football</h3><p>9 Pi</p><a class="btn" href="https://wa.me/263779012345?text=Hi, I want to buy Football">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263779012345?text=Hi, I want to buy Football">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=500"><h3>Dumbbells</h3><p>19 Pi</p><a class="btn" href="https://wa.me/263779012345?text=Hi, I want to buy Dumbbells">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263779012345?text=Hi, I want to buy Dumbbells">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Running Shoes</h3><p>21 Pi</p><a class="btn" href="https://wa.me/263779012345?text=Hi, I want to buy Running Shoes">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263779012345?text=Hi, I want to buy Running Shoes">Chat Seller on WhatsApp</a></div>
+</div>
+
+<!-- BABY -->
+<div class="card section" id="baby">
+<h2>Baby & Toys - 3 Products</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500"><h3>Baby Toy</h3><p>11 Pi</p><a class="btn" href="https://wa.me/263780123456?text=Hi, I want to buy Baby Toy">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263780123456?text=Hi, I want to buy Baby Toy">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500"><h3>Baby Bottle</h3><p>5 Pi</p><a class="btn" href="https://wa.me/263780123456?text=Hi, I want to buy Baby Bottle">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263780123456?text=Hi, I want to buy Baby Bottle">Chat Seller on WhatsApp</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500"><h3>Kids Puzzle</h3><p>6 Pi</p><a class="btn" href="https://wa.me/263780123456?text=Hi, I want to buy Kids Puzzle">Buy With Pi - Chat Seller</a><br><a class="btn green" href="https://wa.me/263780123456?text=Hi, I want to buy Kids Puzzle">Chat Seller on WhatsApp</a></div>
+</div>
+
+<div class="card section" id="buy">
+<h2>How To Buy</h2>
+<p>1. Tap a Category above<br>2. Tap Buy With Pi - it opens WhatsApp to that seller only<br>3. Pay with Pi, seller delivers</p>
+<a class="btn" href="#all">Back To All</a>
+</div>
+
+<div class="card section" id="sell">
+<h2>Sell On Xpo</h2>
+<p>To sell, WhatsApp your product photo + price + category. Seller will list you.</p>
+<a class="btn green" href="https://wa.me/263771234567?text=Hi Xpo, I want to sell a product">Sell Via WhatsApp</a>
+</div>
+
+<div class="card section" id="track">
+<h2>Track Order</h2>
+<p>WhatsApp your Order ID to the seller you bought from. They will confirm delivery.</p>
+<a class="btn" href="#all">Back</a>
+</div>
+
+<div class="card" id="all">
+<h2>All Products - Tap Category Above To Filter</h2>
+<p>Scroll up and tap Beauty, Computers etc. Each one shows its 3 products with photos.</p>
+</div>
+
+</body>
+</html>
