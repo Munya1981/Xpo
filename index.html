@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
-button{padding:11px 16px;margin:5px;font-size:14px;border:none;border-radius:10px;background:#ff7a00;color:white}
+button{padding:12px 16px;margin:5px;font-size:14px;border:none;border-radius:10px;background:#ff7a00;color:white;cursor:pointer}
 .green{background:#25D366}
 .card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:520px;text-align:left}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
@@ -18,64 +18,75 @@ input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc
 <body>
 <h1>Xpo</h1>
 <p>Global Marketplace - Buy & Sell With Pi Only</p>
-<input id="search" placeholder="Search products..." oninput="applyFilter()">
+<input id="search" placeholder="Search products...">
 
 <div class="card">
 <h3>Categories</h3>
-<p id="catStatus">Showing: All Categories</p>
-<button class="cat active" onclick="setCat('All',this)">All</button>
-<button class="cat" onclick="setCat('Electronics',this)">Electronics</button>
-<button class="cat" onclick="setCat('Fashion',this)">Fashion</button>
-<button class="cat" onclick="setCat('Home & Living',this)">Home & Living</button>
-<button class="cat" onclick="setCat('Beauty',this)">Beauty</button>
-<button class="cat" onclick="setCat('Phones & Accessories',this)">Phones</button>
-<button class="cat" onclick="setCat('Computers',this)">Computers</button>
-<button class="cat" onclick="setCat('Groceries & Food',this)">Groceries</button>
-<button class="cat" onclick="setCat('Sports & Fitness',this)">Sports</button>
-<button class="cat" onclick="setCat('Baby & Toys',this)">Baby & Toys</button>
+<p id="catStatus">Showing: All - 27 products found</p>
+<div id="catButtons"></div>
 </div>
 
 <div class="card">
-<button onclick="show('buy')">Buy</button>
-<button onclick="show('sell')">Sell</button>
-<button onclick="show('track')">Track Order</button>
-<button onclick="show('dash')">My Dashboard</button>
+<button data-nav="buy">Buy</button>
+<button data-nav="sell">Sell</button>
+<button data-nav="track">Track Order</button>
+<button data-nav="dash">My Dashboard</button>
 </div>
 
 <div class="card" id="buy"><h2>Products</h2><div id="list"></div><div id="buyResult"></div></div>
 
 <div class="card hidden" id="sell">
-<h2>Sell On Xpo - Choose Category</h2>
+<h2>Sell On Xpo</h2>
 <input id="pname" placeholder="Product Name">
 <input id="pprice" placeholder="Price in Pi">
-<select id="pcat">
-<option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option><option>Phones & Accessories</option><option>Computers</option><option>Groceries & Food</option><option>Sports & Fitness</option><option>Baby & Toys</option>
-</select>
+<select id="pcat"></select>
 <textarea id="pdesc" placeholder="Description"></textarea>
-<input id="sellerWa" placeholder="Your WhatsApp e.g 263771234567 - buyers will chat you">
-<button onclick="sell()">List Product</button>
+<input id="sellerWa" placeholder="Your WhatsApp e.g 263771234567">
+<button id="sellBtn">List Product</button>
 <div id="sellResult"></div>
 </div>
 
 <div class="card hidden" id="track">
 <h2>Track Order</h2>
 <input id="orderNo" placeholder="Order ID e.g XPO1234">
-<button onclick="track()">Track Now</button>
+<button id="trackBtn">Track Now</button>
 <p id="trackResult"></p>
 </div>
 
 <div class="card hidden" id="dash">
 <h2>My Dashboard</h2>
 <p id="dashResult">No orders yet. Buy something to see it here.</p>
-<button onclick="show('buy')">Go To Buy</button>
+<button data-nav="buy">Go To Buy</button>
 </div>
 
 <script>
-let currentCat='All';
-let products=[
-{n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567"},
-{n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678"},
-{n:"Bluetooth Speaker",p:15,c:"Electronics",wa:"263771234567"},
-{n:"Sneakers",p:18,c:"Fashion",wa:"263773456789"},
-{n:"Jacket",p:22,c:"Fashion",wa:"263773456789"},
-{n:"Handbag",p:14,c:"Fashion",wa:"263
+var cats=["All","Electronics","Fashion","Home and Living","Beauty","Phones and Accessories","Computers","Groceries and Food","Sports and Fitness","Baby and Toys"];
+var currentCat="All";
+var products=[
+["Wireless Earbuds",12,"Electronics","263771234567"],["Smart Watch",25,"Electronics","263772345678"],["Bluetooth Speaker",15,"Electronics","263771234567"],
+["Sneakers",18,"Fashion","263773456789"],["Jacket",22,"Fashion","263773456789"],["Handbag",14,"Fashion","263773456789"],
+["LED Lamp",10,"Home and Living","263776789012"],["Bed Sheet Set",16,"Home and Living","263776789012"],["Wall Clock",7,"Home and Living","263776789012"],
+["Face Cream",8,"Beauty","263775678901"],["Lipstick Set",9,"Beauty","263775678901"],["Perfume",20,"Beauty","263775678901"],
+["Phone Case",5,"Phones and Accessories","263774567890"],["Fast Charger",6,"Phones and Accessories","263774567890"],["Earphone Cable",4,"Phones and Accessories","263774567890"],
+["Laptop",120,"Computers","263777890123"],["Wireless Mouse",8,"Computers","263777890123"],["Keyboard",10,"Computers","263777890123"],
+["Rice 10kg",7,"Groceries and Food","263778901234"],["Cooking Oil 5L",9,"Groceries and Food","263778901234"],["Sugar 5kg",6,"Groceries and Food","263778901234"],
+["Football",9,"Sports and Fitness","263779012345"],["Gym Dumbbells",19,"Sports and Fitness","263779012345"],["Running Shoes",21,"Sports and Fitness","263779012345"],
+["Baby Toy Set",11,"Baby and Toys","263780123456"],["Baby Bottle",5,"Baby and Toys","263780123456"],["Kids Puzzle",6,"Baby and Toys","263780123456"]
+];
+function show(id){["buy","sell","track","dash"].forEach(function(x){document.getElementById(x).classList.add("hidden")});document.getElementById(id).classList.remove("hidden");}
+function render(){
+var q=document.getElementById("search").value.toLowerCase();
+var list=products.filter(function(x){return (currentCat==="All"||x[2]===currentCat) && x[0].toLowerCase().indexOf(q)>-1});
+document.getElementById("catStatus").innerText="Showing: "+currentCat+" - "+list.length+" products found";
+var html="";
+list.forEach(function(x){
+html+='<div class="product"><b>'+x[0]+'</b> | '+x[2]+'<br>'+x[1]+' Pi<br><button data-buy="'+x[0]+'|'+x[1]+'">Buy With Pi</button><button data-cart="'+x[0]+'">Add To Cart</button><br><button class="green" data-wa="'+x[3]+'|'+x[0]+'">Chat Seller on WhatsApp</button></div>';
+});
+document.getElementById("list").innerHTML=html||"<p>No products here yet. Be first to sell!</p>";
+}
+var catDiv=document.getElementById("catButtons");
+cats.forEach(function(c){
+var b=document.createElement("button");b.className="cat"+(c==="All"?" active":"");b.innerText=c;b.setAttribute("data-cat",c);catDiv.appendChild(b);
+});
+var sel=document.getElementById("pcat");
+cats.slice(1).forEach(function(c){var o=document.createElement("option");o.text
