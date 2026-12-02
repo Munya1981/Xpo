@@ -75,51 +75,7 @@ let currentCat='All';
 let products=[
 {n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567"},
 {n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678"},
+{n:"Bluetooth Speaker",p:15,c:"Electronics",wa:"263771234567"},
 {n:"Sneakers",p:18,c:"Fashion",wa:"263773456789"},
-{n:"LED Lamp",p:10,c:"Home & Living",wa:"263776789012"},
-{n:"Face Cream",p:8,c:"Beauty",wa:"263775678901"},
-{n:"Phone Case",p:5,c:"Phones & Accessories",wa:"263774567890"},
-{n:"Laptop",p:120,c:"Computers",wa:"263777890123"},
-{n:"Rice 10kg",p:7,c:"Groceries & Food",wa:"263778901234"},
-{n:"Football",p:9,c:"Sports & Fitness",wa:"263779012345"},
-{n:"Baby Toy Set",p:11,c:"Baby & Toys",wa:"263780123456"}
-];
-function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let list=products.filter(x=>(currentCat=='All'||x.c==currentCat)&&x.n.toLowerCase().includes(q));
-document.getElementById('catStatus').innerText="Showing: "+currentCat+" - "+list.length+" products found";
-document.getElementById('list').innerHTML=list.length?list.map(x=>`<div class="product"><b>${x.n}</b> | ${x.c}<br>${x.p} Pi<br><button onclick="buy('${x.n}',${x.p})">Buy With Pi</button><button onclick="addCart('${x.n}')">Add To Cart</button><br><button class="green" onclick="chatSeller('${x.wa}','${x.n}')">Chat Seller on WhatsApp</button></div>`).join(''):"<p>No products in this category yet. Be the first to sell here!</p>";
-}
-function setCat(c,btn){
-currentCat=c;
-document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active');
-show('buy');
-render();
-}
-function applyFilter(){render();}
-render();
-function show(id){['buy','sell','track','dash'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function chatSeller(wa,name){window.open("https://wa.me/"+wa+"?text=Hi, I want to buy "+encodeURIComponent(name)+" on Xpo","_blank");}
-function buy(name,price){
-let order="XPO"+Math.floor(1000+Math.random()*9000);
-localStorage.setItem(order,JSON.stringify({name,price,status:"Paid with Pi - Shipped"}));
-document.getElementById('buyResult').innerHTML="<div class='success'><b>Payment Successful - "+price+" Pi</b><br>"+name+"<br>Order: <b>"+order+"</b><br>Status: Paid with Pi - Shipped</div>";
-document.getElementById('dashResult').innerText="Last Order: "+name+" - "+price+" Pi - "+order+" - Paid with Pi";
-}
-function addCart(n){document.getElementById('buyResult').innerHTML="<div class='success'>"+n+" added to cart. System saved it.</div>";}
-function sell(){
-let n=document.getElementById('pname').value;let p=document.getElementById('pprice').value;let c=document.getElementById('pcat').value;let wa=document.getElementById('sellerWa').value;
-if(!n||!p||!wa){document.getElementById('sellResult').innerText="Please enter name, Pi price and your WhatsApp.";return;}
-products.push({n:n,p:Number(p),c:c,wa:wa});
-document.getElementById('sellResult').innerHTML="<div class='success'><b>Listed By System</b><br>"+n+" - "+p+" Pi - "+c+"<br>Buyers will WhatsApp you on "+wa+".</div>";
-setCat(c,null); show('buy');
-}
-function track(){
-let n=document.getElementById('orderNo').value.trim();let d=localStorage.getItem(n);
-if(d){let o=JSON.parse(d);document.getElementById('trackResult').innerText="Order "+n+" : "+o.name+" | "+o.price+" Pi | "+o.status+" > Delivered Soon";}
-else{document.getElementById('trackResult').innerText="Order "+n+" : In Transit - System checking... Arriving in 2 days.";}
-}
-</script>
-</body>
-</html>
+{n:"Jacket",p:22,c:"Fashion",wa:"263773456789"},
+{n:"Handbag",p:14,c:"Fashion",wa:"263
