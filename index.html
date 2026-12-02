@@ -5,17 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
-button{padding:13px 22px;margin:6px;font-size:16px;border:none;border-radius:10px;background:#ff7a00;color:white}
-.card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:480px;text-align:left}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button{padding:11px 16px;margin:5px;font-size:14px;border:none;border-radius:10px;background:#ff7a00;color:white}
+.green{background:#25D366}
+.card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:520px;text-align:left}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .hidden{display:none}.success{background:#e6ffe6;padding:12px;border-radius:10px}
-.product{border:1px solid #eee;padding:10px;border-radius:10px;margin:10px 0}
+.product{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
+.cat{padding:8px 12px;background:#eee;color:black;border-radius:20px}
 </style>
 </head>
 <body>
 <h1>Xpo</h1>
 <p>Global Marketplace - Buy & Sell With Pi Only</p>
-<input id="search" placeholder="Search products..." oninput="searchP()">
+<input id="search" placeholder="Search products..." oninput="applyFilter()">
+
+<div class="card">
+<h3>9 Categories</h3>
+<button class="cat" onclick="setCat('All')">All</button>
+<button class="cat" onclick="setCat('Electronics')">Electronics</button>
+<button class="cat" onclick="setCat('Fashion')">Fashion</button>
+<button class="cat" onclick="setCat('Home & Living')">Home & Living</button>
+<button class="cat" onclick="setCat('Beauty')">Beauty</button>
+<button class="cat" onclick="setCat('Phones & Accessories')">Phones</button>
+<button class="cat" onclick="setCat('Computers')">Computers</button>
+<button class="cat" onclick="setCat('Groceries & Food')">Groceries</button>
+<button class="cat" onclick="setCat('Sports & Fitness')">Sports</button>
+<button class="cat" onclick="setCat('Baby & Toys')">Baby & Toys</button>
+</div>
+
 <div class="card">
 <button onclick="show('buy')">Buy</button>
 <button onclick="show('sell')">Sell</button>
@@ -26,11 +43,14 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border
 <div class="card" id="buy"><h2>Products</h2><div id="list"></div><div id="buyResult"></div></div>
 
 <div class="card hidden" id="sell">
-<h2>Sell On Xpo</h2>
+<h2>Sell On Xpo - Choose Category</h2>
 <input id="pname" placeholder="Product Name">
 <input id="pprice" placeholder="Price in Pi">
+<select id="pcat">
+<option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option><option>Phones & Accessories</option><option>Computers</option><option>Groceries & Food</option><option>Sports & Fitness</option><option>Baby & Toys</option>
+</select>
 <textarea id="pdesc" placeholder="Description"></textarea>
-<input id="sellerWa" placeholder="Your WhatsApp (for buyers only)">
+<input id="sellerWa" placeholder="Your WhatsApp e.g 263771234567 - buyers will chat you">
 <button onclick="sell()">List Product</button>
 <div id="sellResult"></div>
 </div>
@@ -49,13 +69,29 @@ input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border
 </div>
 
 <script>
-let products=[{n:"Wireless Earbuds",p:12},{n:"Smart Watch",p:25},{n:"Sneakers",p:18},{n:"Phone Case",p:5}];
-function render(list){
-document.getElementById('list').innerHTML=list.map((x,i)=>`<div class="product"><b>${x.n}</b><br>${x.p} Pi<br><button onclick="buy('${x.n}',${x.p})">Buy With Pi</button><button onclick="addCart('${x.n}')">Add To Cart</button></div>`).join('');
+let currentCat='All';
+let products=[
+{n:"Wireless Earbuds",p:12,c:"Electronics",wa:"263771234567"},
+{n:"Smart Watch",p:25,c:"Electronics",wa:"263772345678"},
+{n:"Sneakers",p:18,c:"Fashion",wa:"263773456789"},
+{n:"LED Lamp",p:10,c:"Home & Living",wa:"263776789012"},
+{n:"Face Cream",p:8,c:"Beauty",wa:"263775678901"},
+{n:"Phone Case",p:5,c:"Phones & Accessories",wa:"263774567890"},
+{n:"Laptop",p:120,c:"Computers",wa:"263777890123"},
+{n:"Rice 10kg",p:7,c:"Groceries & Food",wa:"263778901234"},
+{n:"Football",p:9,c:"Sports & Fitness",wa:"263779012345"},
+{n:"Baby Toy Set",p:11,c:"Baby & Toys",wa:"263780123456"}
+];
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=products.filter(x=>(currentCat=='All'||x.c==currentCat)&&x.n.toLowerCase().includes(q));
+document.getElementById('list').innerHTML=list.length?list.map(x=>`<div class="product"><b>${x.n}</b> | ${x.c}<br>${x.p} Pi<br><button onclick="buy('${x.n}',${x.p})">Buy With Pi</button><button onclick="addCart('${x.n}')">Add To Cart</button><br><button class="green" onclick="chatSeller('${x.wa}','${x.n}')">Chat Seller on WhatsApp</button></div>`).join(''):"<p>No products in this category yet. Be the first to sell here!</p>";
 }
-render(products);
-function searchP(){let q=document.getElementById('search').value.toLowerCase();render(products.filter(x=>x.n.toLowerCase().includes(q)));}
+function setCat(c){currentCat=c;render();}
+function applyFilter(){render();}
+render();
 function show(id){['buy','sell','track','dash'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function chatSeller(wa,name){window.open("https://wa.me/"+wa+"?text=Hi, I want to buy "+encodeURIComponent(name)+" on Xpo","_blank");}
 function buy(name,price){
 let order="XPO"+Math.floor(1000+Math.random()*9000);
 localStorage.setItem(order,JSON.stringify({name,price,status:"Paid with Pi - Shipped"}));
@@ -64,10 +100,11 @@ document.getElementById('dashResult').innerText="Last Order: "+name+" - "+price+
 }
 function addCart(n){document.getElementById('buyResult').innerHTML="<div class='success'>"+n+" added to cart. System saved it.</div>";}
 function sell(){
-let n=document.getElementById('pname').value;let p=document.getElementById('pprice').value;
-if(!n||!p){document.getElementById('sellResult').innerText="Please enter name and Pi price.";return;}
-products.push({n:n,p:Number(p)});render(products);
-document.getElementById('sellResult').innerHTML="<div class='success'><b>Listed By System</b><br>"+n+" - "+p+" Pi - Now live!</div>";
+let n=document.getElementById('pname').value;let p=document.getElementById('pprice').value;let c=document.getElementById('pcat').value;let wa=document.getElementById('sellerWa').value;
+if(!n||!p||!wa){document.getElementById('sellResult').innerText="Please enter name, Pi price and your WhatsApp.";return;}
+products.push({n:n,p:Number(p),c:c,wa:wa});render();
+document.getElementById('sellResult').innerHTML="<div class='success'><b>Listed By System</b><br>"+n+" - "+p+" Pi - "+c+"<br>Buyers will WhatsApp you on "+wa+".</div>";
+show('buy');
 }
 function track(){
 let n=document.getElementById('orderNo').value.trim();let d=localStorage.getItem(n);
